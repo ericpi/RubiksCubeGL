@@ -1,0 +1,27 @@
+<!-- 1. Define Container -->
+<div id="cube-container" style="width: 500px; height: 500px;"></div>
+
+<!-- 2. Load Three.js and Local Heuristics -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="cube-solver.js"></script>
+<script src="rubiks-cube-visualizer.js"></script>
+
+<!-- 3. Instantiate Visualizer from Global Namespace -->
+<script>
+const container = document.getElementById('cube-container');
+const cube = new window.RubiksCubeVisualizer(container, {
+    theme: 'industrial-dark',
+    interactive: true
+});
+
+// Programmatic turns
+setTimeout(() => {
+    cube.scramble(32);
+}, 2000);
+
+// Bind custom events
+cube.on('solved', () => {
+    alert('Cube fully solved!');
+});
+</script>
+
