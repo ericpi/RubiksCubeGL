@@ -16,7 +16,7 @@
 
 ### 1.2 技術選型
 *   **核心 3D 繪圖**：HTML5 Canvas + WebGL (採用 **Three.js** 庫)。
-*   **純前端架構**：不依賴任何後端服務，完全由瀏覽器端 JavaScript (ES Modules) 進行運算與渲染。
+*   **純前端架構**：不依賴任何後端服務，完全由瀏覽器端 JavaScript 進行運算與渲染。程式採用全域命名空間序列腳本載入，支援雙擊本地 `index.html` 以 `file://` 協議完全離線單機執行。
 *   **動畫控制**：基於 `requestAnimationFrame` 與高階緩動函數 (Easing Functions) 實現平滑流暢的實時動畫。
 
 ---
@@ -134,14 +134,20 @@ graph TD
 
 ### 4.1 引入與初始化 API
 
-```javascript
-import { RubiksCubeVisualizer } from './rubiks-cube-visualizer.js';
+程式採用全域掛載方式，確保在本地檔案協議下正常運作，不需使用 ES 模組的 `import`，避免瀏覽器 CORS 封鎖：
 
+```html
+<!-- 依序載入腳本 -->
+<script src="cube-solver.js"></script>
+<script src="rubiks-cube-visualizer.js"></script>
+```
+
+```javascript
 // 尋找要嵌入的 Container
 const container = document.getElementById('cube-container');
 
-// 初始化方塊實例
-const cube = new RubiksCubeVisualizer(container, {
+// 直接從全域命名空間 (window) 初始化方塊實例
+const cube = new window.RubiksCubeVisualizer(container, {
   size: 3,                 // 方塊階數 (3x3x3)
   theme: 'industrial-dark',// 主題風格
   speed: 1.0,              // 全域動畫速度係數

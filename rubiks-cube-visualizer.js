@@ -5,9 +5,7 @@
  * and maintains a clean public API and event dispatching.
  */
 
-import { CubeSolver } from './cube-solver.js';
-
-export class RubiksCubeVisualizer {
+class RubiksCubeVisualizer {
   constructor(container, options = {}) {
     this.container = container;
     this.options = Object.assign({
@@ -1045,3 +1043,5 @@ export class RubiksCubeVisualizer {
     this.renderer.render(this.scene, this.camera);
   }
 }
+
+window.RubiksCubeVisualizer = RubiksCubeVisualizer;

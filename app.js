@@ -3,9 +3,6 @@
  * Glue code linking the 3D Rubik's Cube Visualizer with the glassmorphic HTML UI.
  * Manages game timers, move counters, WCA formula overlays, and solvers state feedback.
  */
-
-import { RubiksCubeVisualizer } from './rubiks-cube-visualizer.js';
-
 document.addEventListener('DOMContentLoaded', () => {
   const container = document.getElementById('cube-container');
   

@@ -18,7 +18,7 @@
  * Color characters: 'U', 'D', 'F', 'B', 'L', 'R' (representing their solved color center)
  */
 
-export const CubeSolver = {
+const CubeSolver = {
   // Move definitions and facelet transformations
   // Face order in state string: U (0-8), R (9-17), F (18-26), D (27-35), L (36-44), B (45-53)
   
@@ -660,3 +660,5 @@ export const CubeSolver = {
     return this.optimizeMoves(solution);
   }
 };
+
+window.CubeSolver = CubeSolver;

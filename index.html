@@ -108,7 +108,9 @@
     </footer>
   </div>
 
-  <!-- Load JavaScript implementation -->
-  <script type="module" src="app.js"></script>
+  <!-- Load JavaScript implementation (Sequential loading for file:// protocol compatibility) -->
+  <script src="cube-solver.js"></script>
+  <script src="rubiks-cube-visualizer.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
