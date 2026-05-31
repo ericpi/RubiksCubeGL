@@ -58,6 +58,8 @@ Built entirely on client-side web technologies, this simulator uses Three.js for
 
 ## 🔌 Developer Integration Guide
 
+👉 **Live Demo**: [Embeddable Visualizer Demo](https://ericpi.github.io/RubiksCubeGL/index_embed.html)
+
 Developers can embed the 3D Rubik's Cube into any custom parent element by loading the scripts sequentially:
 
 ```html

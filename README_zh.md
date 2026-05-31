@@ -58,6 +58,8 @@
 
 ## 🔌 開發者導入指南 (Developer API)
 
+👉 **線上展示**: [嵌入式視覺化效果 Demo 連結](https://ericpi.github.io/RubiksCubeGL/index_embed.html)
+
 本系統封裝為全域 Class，外部頁面只需依序導入 JS 檔案，即可在任意容器中輕鬆渲染 3D 魔術方塊：
 
 ```html
