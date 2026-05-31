@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Rubik's Cube - Minimalist Industrial</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="A premium 3D WebGL Rubik's Cube simulator featuring an orthographic isometric view, realistic physics, automatic scramble, and two solve methods (Rewind and Algorithmic), styled in minimalist dark industrial aesthetics.">
+  <meta name="keywords" content="Rubik's Cube, 3D Rubik's Cube, WebGL, Three.js, Isometric Cube, Rubik's Solver, CFOP Solver, Online Rubik's Cube">
+  <!-- Fonts: Share Tech Mono for digital counters, Inter for text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <!-- Vanilla CSS for custom styling -->
+  <link rel="stylesheet" href="index.css">
+  <!-- Load Three.js library from cdnjs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Background Grid lines for industrial tech aesthetic -->
+    <div class="background-grid"></div>
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+
+    <header class="app-header">
+      <div class="logo-area">
+        <h1>RUBIK'S CUBE <span class="tag">IND-M3</span></h1>
+      </div>
+      <!-- Top central overlay showing current formula/moves -->
+      <div class="wca-overlay-panel" id="wca-panel">
+        <span class="panel-label">WCA FORMULA:</span>
+        <span class="wca-text" id="wca-text">READY_STATE</span>
+      </div>
+      <div class="system-status">
+        <span class="status-indicator"></span>
+        <span class="status-text">SYS_ONLINE</span>
+      </div>
+    </header>
+
+    <main class="app-workspace">
+      <!-- Left Stats panel - glassmorphic -->
+      <section class="stats-panel glass-panel">
+        <div class="stat-item">
+          <div class="stat-label">TIMER</div>
+          <div class="stat-value" id="timer-val">00.00<span class="unit">s</span></div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-label">MOVES</div>
+          <div class="stat-value" id="moves-val">000</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-label">SOLVER STATUS</div>
+          <div class="stat-value status-sub" id="solver-status">IDLE</div>
+        </div>
+      </section>
+
+      <!-- Center canvas container -->
+      <section class="canvas-container" id="cube-container">
+        <!-- Canvas injected here via JS -->
+      </section>
+
+      <!-- Right Help/QuickGuide panel - glassmorphic -->
+      <section class="guide-panel glass-panel">
+        <div class="guide-title">CONTROL INTERACTION</div>
+        <ul class="guide-list">
+          <li>
+            <span class="control-key">EMPTY SPACE DRAG</span>
+            <span class="control-desc">Rotate cube viewpoint camera with physics damping.</span>
+          </li>
+          <li>
+            <span class="control-key">MOUSE SCROLL / PINCH</span>
+            <span class="control-desc">Zoom camera view in and out with soft limits.</span>
+          </li>
+          <li>
+            <span class="control-key">CUBE FACE DRAG</span>
+            <span class="control-desc">Raycasts which slice to rotate. Drag and let go to snap 90°.</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Bottom buttons control row -->
+    <footer class="app-controls">
+      <div class="btn-group">
+        <button id="btn-scramble" class="ctrl-btn btn-primary" title="Rapid 20 WCA move random scramble">
+          <span class="icon">&#9889;</span> AUTO_SCRAMBLE
+        </button>
+      </div>
+      <div class="btn-group">
+        <button id="btn-solve-rewind" class="ctrl-btn" title="Reverse scramble moves history animation">
+          <span class="icon">&#8630;</span> REWIND_SOLVE
+        </button>
+        <button id="btn-solve-algo" class="ctrl-btn" title="Solve mathematically using layer-by-layer solver">
+          <span class="icon">&#9881;</span> ALGORITHMIC_SOLVE
+        </button>
+      </div>
+      <div class="btn-group">
+        <button id="btn-reset" class="ctrl-btn btn-danger" title="Instantly reset cube state to solved">
+          RESET_STATE
+        </button>
+        <button id="btn-reset-view" class="ctrl-btn" title="Animate camera back to default isometric viewpoint">
+          ALIGN_VIEW
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Load JavaScript implementation -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
